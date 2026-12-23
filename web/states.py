@@ -749,7 +749,8 @@ class SettingsState(Screen):
         super().__init__(game)
         self.rows = ['volume', 'music', 'shake', 'hitstop', 'crt', 'bg_motion', 'fullscreen', 'scaling']
         if E.WEB:
-            self.rows = [r for r in self.rows if r not in ('fullscreen', 'scaling')]   # the page handles both
+            # the page handles fullscreen and scaling, and the browser build has no sound
+            self.rows = [r for r in self.rows if r not in ('fullscreen', 'scaling', 'volume', 'music')]
         self.labels = {'shake': 'SCREEN SHAKE', 'hitstop': 'HIT-STOP',
                        'crt': 'CRT EFFECT (F10)', 'bg_motion': 'BACKGROUND MOTION', 'volume': 'SOUND EFFECTS',
                        'music': 'MUSIC', 'fullscreen': 'FULLSCREEN (F11)', 'scaling': 'SCALING'}

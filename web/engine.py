@@ -764,6 +764,16 @@ class Synth:
     """Generates every sound effect at start-up from simple waves, so the
     only audio file is the optional music track. All sounds are mono 16-bit."""
 
+    @classmethod
+    def silent(cls):
+        """A synth that plays nothing (no audio device, or the browser build)."""
+        s = cls.__new__(cls)
+        s.ok = False
+        s.sounds = {}
+        s.volume = s.music_vol = 0.0
+        s.music = None
+        return s
+
     def __init__(self, volume=0.7, music=0.75):
         self.music_vol = music
         init = pygame.mixer.get_init()
@@ -1368,8 +1378,13 @@ class State:
 # ------------------------------------------------------------------ engine
 class Engine:
     def __init__(self, title='Game', settings=None):
-        pygame.mixer.pre_init(SR, -16, 1, 512)
-        pygame.init()
+        if WEB:
+            # the browser build is silent: browser audio loads slowly and stutters
+            pygame.init()
+            pygame.mixer.quit()
+        else:
+            pygame.mixer.pre_init(SR, -16, 1, 512)
+            pygame.init()
         pygame.display.set_caption(title)
         self.settings = settings or SaveFile('settings.json', DEFAULT_SETTINGS)
         info = pygame.display.Info()
@@ -1398,11 +1413,9 @@ class Engine:
         self.assets = Assets()
         self.font = PixelFont()
         try:
-            self.synth = Synth(self.settings['volume'], self.settings['music'])
+            self.synth = Synth.silent() if WEB else Synth(self.settings['volume'], self.settings['music'])
         except pygame.error:
-            self.synth = Synth.__new__(Synth)
-            self.synth.ok = False
-            self.synth.sounds = {}
+            self.synth = Synth.silent()
         self.stack = []
         self.overlays = []              # things drawn over every state, like the tutorial coach
         self.time_scale = 1.0

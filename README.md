@@ -4,7 +4,7 @@
 
 ## ▶ [Play the demo in your browser](https://pritampattnaik360.github.io/houseedgedemo/)
 
-Nothing to download or install. It runs in Chrome, Edge, Firefox or Safari on a computer with a keyboard (a gamepad works too). Click the page once to start; the first load takes a few seconds. Your progress is saved in your browser.
+Nothing to download or install. It runs in Chrome, Edge, Firefox or Safari on a computer with a keyboard (a gamepad works too). The first load takes a few seconds; click the game once so it gets your keyboard. Your progress is saved in your browser. The browser demo has no sound.
 
 ![The lobby](screenshots/lobby.png)
 

@@ -27,7 +27,7 @@ jobs:
       - name: Install pygbag
         run: pip install pygbag==0.9.3
       - name: Build the web page
-        run: python -m pygbag --build --no_opt --title "House Edge (demo)" --app_name houseedge --width 960 --height 540 web
+        run: python -m pygbag --build --no_opt --title "House Edge (demo)" --app_name houseedge --ume_block 0 --width 960 --height 540 web
       - name: Check the build
         run: ls -la web/build/web && test -f web/build/web/index.html
       - uses: actions/upload-pages-artifact@v3
