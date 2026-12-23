@@ -11,10 +11,16 @@ Nothing to download or install. It runs in Chrome, Edge, Firefox or Safari on a 
 ## What's in the demo
 
 - **The tutorial:** one coached round that teaches everything.
-- **Endless mode up to the floor 1 boss:** beat the One-Armed Bandit to finish the demo and bank your chips.
-- The Cashier between rounds: new cards, house rules and card enhancements.
+- **One round against the House:** play a hand of Hold'em while the swarm comes, then bank your chips.
 
-The full game goes down five floors past five bosses to the Vault, adds a shop of 24 skins for Lucky, and has **Story Mode**: take down the House, with 11 endings that depend on what Lucky does.
+![Demo complete](screenshots/demo-complete.png)
+
+The full game is a lot bigger:
+
+- **Endless runs** down five floors past five bosses to the Vault, with a Cashier between every round.
+- **22 house rules**, card enhancements, wild cards and deck building at the Cashier.
+- **24 skins** for Lucky, each with its own passive.
+- **Story Mode:** take down the House, with 11 endings that depend on what Lucky does.
 
 ![Story Mode is in the full game](screenshots/story-locked.png)
 
@@ -42,7 +48,7 @@ The full game goes down five floors past five bosses to the Vault, adds a shop o
 - **Board cards that match your hole cards by suit or rank upgrade your weapons.**
 - **Slow Roll:** when the meter is full, time crawls and you chain poker hands for big damage.
 - **Showdown:** a win pays CHIPS x MULT, and your win streak multiplies every chip.
-- **The Cashier:** between rounds, spend chips on new cards, house rules and enhancements. Every fourth round is a boss.
+- **The Cashier** (full game): between rounds, spend chips on new cards, house rules and enhancements. Every fourth round is a boss.
 
 ![A fight on the Slots Floor](screenshots/fight.png)
 
@@ -50,7 +56,6 @@ The full game goes down five floors past five bosses to the Vault, adds a shop o
 
 ![Showdown](screenshots/showdown.png)
 
-![The Cashier](screenshots/cashier.png)
 
 ## About
 

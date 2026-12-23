@@ -181,7 +181,8 @@ class LobbyState(Screen):
             self.b_cont = U.Button((300, 154, 172, 26), 'CONTINUE', (40, 140, 90), sub=runsave.describe(self.saved),
                                    shine=True)
         else:
-            self.b_draw = U.Button((300, 110, 172, 64), 'DRAW', (200, 46, 66), sub='START A RUN', scale=3, shine=True)
+            self.b_draw = U.Button((300, 110, 172, 64), 'DRAW', (200, 46, 66),
+                                   sub='PLAY A ROUND' if C.DEMO else 'START A RUN', scale=3, shine=True)
             self.b_cont = None
         self.b_shop = U.Button((300, 184, 55, 22), 'SHOP', (40, 140, 90))
         self.b_set = U.Button((358, 184, 56, 22), 'SETTINGS', (70, 70, 96))
@@ -845,7 +846,7 @@ class HelpState(Screen):
         self.b_next = U.Button((386, 240, 70, 20), 'NEXT >', (70, 70, 96), key='menu_right')
         self.pages = [None, self._poker(), self._weapons(), self._shop()]
         self.TITLES = ['HOW TO PLAY', 'POKER AND THE PAYOUT', 'WEAPON UPGRADES', 'THE SHOP']
-        rule_pages = self._rules()
+        rule_pages = [] if C.DEMO else self._rules()          # no house rules in the demo
         for i, pg in enumerate(rule_pages):
             self.pages.append(pg)
             self.TITLES.append(f'HOUSE RULES {i + 1}/{len(rule_pages)}')
@@ -861,6 +862,8 @@ class HelpState(Screen):
             for j, ln in enumerate(U.wrap(text, 57)):
                 rows.append((108, y + j * 10, ln, (220, 225, 225)))
             y += max(1, len(U.wrap(text, 57))) * 10 + 5
+        if C.DEMO:
+            return rows                                  # no enhancements in the demo
         rows.append((24, y, 'CARD ENHANCEMENTS (SHOP)', C.GOLD_HI))
         y += 12
         for k, (name, desc, col) in C.ENHANCEMENTS.items():
@@ -895,7 +898,7 @@ class HelpState(Screen):
         rows, y = [], 34
         rows.append((24, y, 'SPEND CHIPS AFTER EVERY ROUND. PRICES RISE 25% PER FLOOR.', WHITE))
         y += 16
-        for item in C.SHOP:
+        for item in C.shop_items():
             lines = U.wrap(C.SHOP_INFO[item['key']], 55)
             rows.append((24, y, item['name'], C.GOLD_HI))
             rows.append((24, y + 9, f'~o{item["cost"]}+', (200, 180, 120)))
@@ -1841,7 +1844,7 @@ class RoundState(Screen):
         if self.boss_round and STORY.is_story(run):
             run.round = 0
             STORY.after_boss(g, run)
-        elif self.boss_round and C.DEMO and run.floor >= C.DEMO_LAST_FLOOR:
+        elif C.DEMO and run.mode == 'endless' and run.stats['rounds'] >= C.DEMO_ROUNDS:
             self.engine.reset(DemoEndState(g, run))      # the demo stops here
         elif self.boss_round:
             run.round = 0
@@ -2944,7 +2947,7 @@ class CageState(Screen):
         self.b_cash = U.Button((14, 182, 140, 36), 'CASH OUT', (200, 46, 66), sub='', shine=True)
         self.b_next = U.Button((14, 224, 140, 36), 'GO DEEPER', (40, 140, 90), sub='')
         self.shop_buttons = []
-        for i, item in enumerate(C.SHOP):
+        for i, item in enumerate(C.shop_items()):
             self.shop_buttons.append(U.Button((176, 40 + i * 34, 150, 30), '', (40, 52, 60), data=item))
         if between:
             boss_next = run.round >= 3
@@ -3192,6 +3195,16 @@ class CageState(Screen):
             why = self.why_not(info)
             if why:
                 font.draw(surf, why, 340, y + 12, (240, 110, 120))
+            font.draw(surf, f'NEXT ANTE {run.ante_for(run.floor if self.between else run.floor + 1)}', 340, 222,
+                      (200, 200, 210))
+            self.draw_ui(surf)
+            self.draw_cursor(surf)
+            return
+        if C.DEMO:
+            # no house rules or stakes in the demo: point at the shop instead
+            for i, line in enumerate(U.wrap('PICK SOMETHING IN THE SHOP TO SEE WHAT IT DOES. HOUSE RULES, '
+                                            'ENHANCEMENTS AND WILD CARDS ARE IN THE FULL GAME.', 21)):
+                font.draw(surf, line, 340, 46 + i * 10, (200, 200, 210))
             font.draw(surf, f'NEXT ANTE {run.ante_for(run.floor if self.between else run.floor + 1)}', 340, 222,
                       (200, 200, 210))
             self.draw_ui(surf)
@@ -3511,14 +3524,14 @@ class CashOutState(Screen):
 
 
 FULL_GAME = [
-    f'{len(C.FLOORS)} FLOORS AND {len(C.BOSSES)} BOSSES, DOWN TO THE VAULT',
+    f'ENDLESS RUNS: {len(C.FLOORS)} FLOORS AND {len(C.BOSSES)} BOSSES',
     'STORY MODE: TAKE DOWN THE HOUSE, 11 ENDINGS',
-    f'{len(C.SKINS)} SKINS AND {len(C.HOUSE_RULES)} HOUSE RULES',
+    f'{len(C.HOUSE_RULES)} HOUSE RULES, CARD ENHANCEMENTS, {len(C.SKINS)} SKINS',
 ]
 
 
 class DemoEndState(CashOutState):
-    """The end of the demo: the floor's boss is beaten, so the run cashes out
+    """The end of the demo: its round is played, so the run cashes out
     (chips go to the Vault as usual) and the screen says what the full game adds."""
     BEST_Y = 66
 
@@ -3560,8 +3573,8 @@ class DemoLockState(Screen):
                 "OUT, AND FIND OUT WHO REALLY RUNS THE CASINO. YOUR CHOICES PICK ONE OF 11 ENDINGS.")
         for i, line in enumerate(U.wrap(text, 44)):
             font.draw(surf, line, 104, 90 + i * 11, (225, 225, 230))
-        font.draw(surf, 'THIS DEMO: THE TUTORIAL AND ENDLESS MODE', E.W / 2, 178, (150, 230, 170), align='center')
-        font.draw(surf, f'TO THE FLOOR {C.DEMO_LAST_FLOOR} BOSS', E.W / 2, 189, (150, 230, 170), align='center')
+        font.draw(surf, 'THIS DEMO: THE TUTORIAL AND ONE ROUND', E.W / 2, 178, (150, 230, 170), align='center')
+        font.draw(surf, 'AGAINST THE HOUSE', E.W / 2, 189, (150, 230, 170), align='center')
         self.b_back.draw(surf, font)
         self.draw_ui(surf)
         self.draw_cursor(surf)

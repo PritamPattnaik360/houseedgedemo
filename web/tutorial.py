@@ -126,9 +126,11 @@ def steps():
              done=lambda c: _top(c.g) == 'CageState'),
         dict(when=lambda c: _top(c.g) == 'CageState',
              tip=[('THE CASHIER',
-                   'BETWEEN ROUNDS YOU STOP AT THE CASHIER. SPEND CHIPS IN ITS SHOP ON NEW CARDS AND '
-                   'HOUSE RULES THAT CHANGE HOW YOU PLAY.'),
+                   'BETWEEN ROUNDS YOU STOP AT THE CASHIER. SPEND CHIPS IN ITS SHOP ON ' +
+                   ('NEW CARDS FOR YOUR DECK, OR A HEART BACK.' if C.DEMO else
+                    'NEW CARDS AND HOUSE RULES THAT CHANGE HOW YOU PLAY.')),
                   ('GOING DEEPER',
+                   ('IN THE FULL GAME THE ROUNDS KEEP COMING. ' if C.DEMO else '') +
                    'EVERY FOURTH ROUND IS A BOSS. BEAT IT TO GO DOWN A FLOOR, WHERE THE SWARM IS TOUGHER '
                    'AND THE PAYOUTS BIGGER.'),
                   ('CASH OUT OR BUST',

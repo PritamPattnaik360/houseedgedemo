@@ -23,11 +23,12 @@ PICK_DIM = 238
 VOLUME_STEPS = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 # demo build: a file named DEMO next to this one (tools/make_web_demo.py writes it) or
-# HOUSEEDGE_DEMO=1 turns it on. Endless runs end after this floor's boss, story mode is
-# locked, and the secret code is off.
+# HOUSEEDGE_DEMO=1 turns it on. A run is DEMO_ROUNDS rounds long, the Cashier sells only
+# DEMO_SHOP, story mode and the skin shop are locked, and the secret code is off.
 DEMO = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'DEMO')) \
     or os.environ.get('HOUSEEDGE_DEMO') == '1'
-DEMO_LAST_FLOOR = 1
+DEMO_ROUNDS = 1
+DEMO_SHOP = ('add', 'heal')
 
 # secret: type this in the lobby to open the cutscene viewer (every story scene and
 # ending, nothing saved). Set it to '' to turn the code off.
@@ -268,6 +269,11 @@ SHOP = [
     dict(key='heal', name='HEAL 1 PIP', desc='', cost=50),
     dict(key='enhance', name='ENHANCE A CARD', desc='GOLD, GLASS, STEEL, LUCKY', cost=70),
 ]
+
+
+def shop_items():
+    """What the Cashier sells: everything, or the demo's short list."""
+    return [i for i in SHOP if i['key'] in DEMO_SHOP] if DEMO else SHOP
 
 
 def shop_price(base, floor, removals=0, key=''):
