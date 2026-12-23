@@ -1,0 +1,26 @@
+{
+ "bow_tie": {
+  "name": "BOW TIE",
+  "price": 150
+ },
+ "gold_chain": {
+  "name": "GOLD CHAIN",
+  "price": 300
+ },
+ "shades": {
+  "name": "SHADES",
+  "price": 400
+ },
+ "crown": {
+  "name": "CROWN",
+  "price": 1200
+ },
+ "bandana": {
+  "name": "BANDANA",
+  "price": 250
+ },
+ "monocle": {
+  "name": "MONOCLE",
+  "price": 600
+ }
+}
