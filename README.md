@@ -12,9 +12,9 @@ Nothing to download or install. It runs in Chrome, Edge, Firefox or Safari on a 
 
 - **The tutorial:** one coached round that teaches everything.
 - **Endless mode up to the floor 1 boss:** beat the One-Armed Bandit to finish the demo and bank your chips.
-- The shop, skins, house rules and card enhancements you can reach on floor 1.
+- The Cashier between rounds: new cards, house rules and card enhancements.
 
-The full game goes down five floors past five bosses to the Vault, and adds **Story Mode**: take down the House, with 11 endings that depend on what Lucky does.
+The full game goes down five floors past five bosses to the Vault, adds a shop of 24 skins for Lucky, and has **Story Mode**: take down the House, with 11 endings that depend on what Lucky does.
 
 ![Story Mode is in the full game](screenshots/story-locked.png)
 

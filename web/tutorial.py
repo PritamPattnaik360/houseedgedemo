@@ -10,6 +10,7 @@ import math
 
 import pygame
 
+import content as C
 import engine as E
 import ui as U
 from states import Screen
@@ -131,7 +132,8 @@ def steps():
                    'EVERY FOURTH ROUND IS A BOSS. BEAT IT TO GO DOWN A FLOOR, WHERE THE SWARM IS TOUGHER '
                    'AND THE PAYOUTS BIGGER.'),
                   ('CASH OUT OR BUST',
-                   'CASH OUT ANY TIME TO BANK YOUR CHIPS IN THE VAULT. THE VAULT BUYS SKINS IN THE SHOP. '
+                   'CASH OUT ANY TIME TO BANK YOUR CHIPS IN THE VAULT. ' +
+                   ('' if C.DEMO else 'THE VAULT BUYS SKINS IN THE SHOP. ') +
                    'RUN OUT OF HEARTS AND YOU BUST: THE RUN AND ITS CHIPS ARE GONE.')],
              finish=True),
     ]

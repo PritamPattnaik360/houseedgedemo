@@ -196,10 +196,15 @@ class LobbyState(Screen):
         self.b_skin_l = U.Button((44, 210, 12, 12), '<', (60, 60, 80))
         self.b_skin_r = U.Button((194, 210, 12, 12), '>', (60, 60, 80))
         buttons = [self.b_draw, self.b_shop, self.b_set, self.b_quit, self.b_tut, self.b_help, self.b_story]
-        if E.WEB:
-            # a web page can't be quit; settings takes the space
-            buttons.remove(self.b_quit)
-            self.b_set.rect.width = 114
+        # the demo has no skin shop, and a web page can't be quit: the row shares out what's left
+        row = [b for b in (self.b_shop, self.b_set, self.b_quit)
+               if not (b is self.b_shop and C.DEMO) and not (b is self.b_quit and E.WEB)]
+        for b in (self.b_shop, self.b_quit):
+            if b not in row:
+                buttons.remove(b)
+        w = (172 - 3 * (len(row) - 1)) // len(row)
+        for i, b in enumerate(row):
+            b.rect.x, b.rect.width = 300 + i * (w + 3), w
         if self.b_cont is not None:
             buttons.insert(0, self.b_cont)
         self.menu = U.Menu(buttons, default=0)
@@ -340,7 +345,8 @@ class LobbyState(Screen):
         elif g.save['skins']:
             font.draw(surf, 'NO SKIN, NO PASSIVE', cx, cy + 37, (150, 150, 160), align='center')
         else:
-            font.draw(surf, 'BUY SKINS IN THE SHOP', cx, cy + 37, (150, 150, 160), align='center')
+            font.draw(surf, 'SKINS IN THE FULL GAME' if C.DEMO else 'BUY SKINS IN THE SHOP', cx, cy + 37,
+                      (150, 150, 160), align='center')
         if len(g.save['skins']):
             self.b_skin_l.draw(surf, font)
             self.b_skin_r.draw(surf, font)
@@ -843,7 +849,7 @@ class HelpState(Screen):
         for i, pg in enumerate(rule_pages):
             self.pages.append(pg)
             self.TITLES.append(f'HOUSE RULES {i + 1}/{len(rule_pages)}')
-        skin_pages = self._skins()
+        skin_pages = [] if C.DEMO else self._skins()          # no skin shop in the demo
         for i, pg in enumerate(skin_pages):
             self.pages.append(pg)
             self.TITLES.append(f"LUCKY'S SKINS {i + 1}/{len(skin_pages)}")
